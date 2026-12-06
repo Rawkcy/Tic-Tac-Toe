@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-theme="blue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tic Tac Toe Extreme</title>
+  <meta name="description" content="Tic Tac Toe Extreme: play a friend or an unbeatable computer, on 3×3, 4×4 or 5×5 boards. Made in 2011 by Roxanne Guo and Sarah Hum, rebuilt in 2026.">
+  <meta name="theme-color" content="#1c1c1c">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-screen="menu">
+  <header class="topbar">
+    <h1>Tic Tac Toe</h1>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch colour theme" title="Switch colour theme"></button>
+    <div class="game-controls">
+      <button type="button" id="menuButton" class="small">Return to menu</button>
+      <button type="button" id="newGameButton" class="small">New game</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Start screen -->
+    <section id="menu" class="screen" aria-label="Game setup">
+      <form id="setup" autocomplete="off">
+        <fieldset class="segmented" aria-label="Opponent">
+          <label><input type="radio" name="mode" value="pvp" checked><span>Player vs. player</span></label>
+          <label><input type="radio" name="mode" value="cpu"><span>Vs. computer</span></label>
+        </fieldset>
+
+        <fieldset class="segmented" id="difficultyField" aria-label="Computer difficulty" hidden>
+          <label><input type="radio" name="difficulty" value="easy"><span>Easy</span></label>
+          <label><input type="radio" name="difficulty" value="medium" checked><span>Medium</span></label>
+          <label><input type="radio" name="difficulty" value="unbeatable"><span>Unbeatable</span></label>
+        </fieldset>
+
+        <div class="player-row">
+          <label class="field grow">
+            <span class="field-label">Player 1:</span>
+            <input type="text" name="name1" maxlength="16" placeholder="Player one" autofocus>
+          </label>
+          <label class="field symbol">
+            <span class="field-label">Symbol</span>
+            <input type="text" name="symbol1" value="X" aria-label="Player 1 symbol" spellcheck="false">
+          </label>
+        </div>
+
+        <div class="player-row">
+          <label class="field grow">
+            <span class="field-label" id="player2Label">Player 2:</span>
+            <input type="text" name="name2" maxlength="16" placeholder="Player two">
+          </label>
+          <label class="field symbol">
+            <span class="field-label">Symbol</span>
+            <input type="text" name="symbol2" value="O" aria-label="Player 2 symbol" spellcheck="false">
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field-label"># of matches:</span>
+          <input type="number" name="matches" min="1" max="99" inputmode="numeric" placeholder="Leave blank for freeplay">
+        </label>
+
+        <fieldset class="segmented" aria-label="Board size">
+          <label><input type="radio" name="size" value="3" checked><span>3×3</span></label>
+          <label><input type="radio" name="size" value="4"><span>4×4</span></label>
+          <label><input type="radio" name="size" value="5"><span>5×5</span></label>
+        </fieldset>
+        <p class="hint" id="sizeHint">Three in a row wins.</p>
+
+        <p class="form-error" id="formError" role="alert"></p>
+
+        <div class="menu-buttons">
+          <button type="submit" class="big">Start</button>
+          <button type="button" class="big" id="instructionsButton" aria-label="How to play">?</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Game screen -->
+    <section id="game" class="screen" aria-label="Game" hidden>
+      <div class="board-wrap">
+        <p class="match-label" id="matchLabel" aria-live="polite"></p>
+        <div class="board" id="board" role="grid" aria-label="Game board"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="scorebar">
+    <div class="player" data-player="0">
+      <p class="player-name" id="name0">Player one</p>
+      <p class="player-score">Score: <span id="score0">0</span> <span class="badge" id="badge0">X</span></p>
+    </div>
+    <p class="announce" id="announce" aria-live="assertive"></p>
+    <div class="player" data-player="1">
+      <p class="player-name" id="name1">Player two</p>
+      <p class="player-score"><span class="badge" id="badge1">O</span> Score: <span id="score1">0</span></p>
+    </div>
+    <p class="copyright">© <a href="https://github.com/Rawkcy" target="_blank" rel="noopener">Roxanne Guo</a> &amp; <a href="http://www.sarahhum.com" target="_blank" rel="noopener">Sarah Hum</a> | 2011, 2026</p>
+  </footer>
+
+  <!-- Slide-in panels -->
+  <dialog id="instructions" class="panel" aria-labelledby="instructionsTitle">
+    <div class="panel-contents">
+      <h2 id="instructionsTitle">How to play</h2>
+      <p>Take turns placing your symbol. Get <strong id="instructionsLength">three</strong> in a row (across, down or diagonally) to win the match.</p>
+      <p>Play a friend on the same screen, or take on the computer. Set a number of matches for a best-of game, or leave it blank for freeplay. A tied game ends in a tie breaker: next win takes it.</p>
+      <form method="dialog"><button class="big">Back</button></form>
+    </div>
+  </dialog>
+
+  <dialog id="result" class="panel" aria-labelledby="resultTitle">
+    <div class="panel-contents">
+      <p class="panel-text" id="resultTitle"></p>
+      <p class="panel-score"><span id="resultScore0">0</span> – <span id="resultScore1">0</span></p>
+      <div class="panel-buttons" id="resultButtons"></div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "tic-tac-toe-extreme",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Tic Tac Toe Extreme, the 2011 browser game by Roxanne Guo and Sarah Hum, rebuilt in plain modern JavaScript with a computer opponent.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx --yes serve ."
+  }
+}
